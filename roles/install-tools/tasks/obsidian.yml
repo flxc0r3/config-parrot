@@ -13,7 +13,7 @@
   become: true
   become_method: sudo
 
-- name: "Removing Codium Installation File" 
+- name: "Removing Obsidian Installation File" 
   file:
     path: "/tmp/obsidian.deb"
     state: absent
