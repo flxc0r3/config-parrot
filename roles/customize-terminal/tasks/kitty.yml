@@ -9,8 +9,8 @@
 - name: "Copy kitty.conf"
   copy:
     src: kitty.conf
-    dest: "{{ ansible_env.HOME }}/.config/kitty/kitty.conf"
-    owner: "{{ ansible_user_id }}"
+    dest: "/home/{{ lookup('env', 'USER') }}/.config/kitty/kitty.conf"
+    owner: "{{ lookup('env', 'USER') }}"
     mode: 0600
   become: false
 
