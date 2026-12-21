@@ -1,0 +1,10 @@
+---
+- name: "Customizing Parrot"
+  hosts: localhost
+  connection: local
+  become: true
+
+  roles:
+    - role: "install-tools"
+    - role: "customize-terminal" # kitty.conf + chsh fish + config.fish
+    - role: "configure-logging" # auditd + rsyslog + ufw

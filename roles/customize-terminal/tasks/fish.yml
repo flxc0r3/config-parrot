@@ -1,0 +1,22 @@
+---
+- name: "Installing Fish"
+  apt:
+    name: "fish"
+    state: present  
+  become: true
+  become_method: sudo
+
+- name: "Copy config.fish"
+  copy:
+    src: config.fish
+    dest: "{{ ansible_env.HOME }}/.config/fish/config.fish"
+    owner: "{{ ansible_user_id }}"
+    mode: 0600
+  become: false
+
+- name: "Change user shell permanently to Fish"
+  user:
+    name: "{{ ansible_user_id }}"
+    shell: /usr/bin/fish
+  become: true
+  become_method: sudo

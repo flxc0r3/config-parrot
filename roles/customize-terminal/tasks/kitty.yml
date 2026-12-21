@@ -1,0 +1,20 @@
+---
+- name: "Installing Kitty"
+  apt:
+    name: "kitty"
+    state: present  
+  become: true
+  become_method: sudo
+
+- name: "Copy kitty.conf"
+  copy:
+    src: kitty.conf
+    dest: "{{ ansible_env.HOME }}/.config/kitty/kitty.conf"
+    owner: "{{ ansible_user_id }}"
+    mode: 0600
+  become: false
+
+- name: "Set Kitty as MATE default terminal"
+  command:
+    cmd: gsettings set org.mate.applications-terminal exec 'kitty'
+  become: false

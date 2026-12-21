@@ -1,0 +1,21 @@
+---
+- name: "Getting Obsidian.deb"
+  get_url:
+    url: "https://github.com/obsidianmd/obsidian-releases/releases/download/v1.15.1/obsidian_1.15.1_amd64.deb"
+    dest: "/tmp/obsidian.deb"
+    mode: "0755"
+  become: true
+  become_method: sudo
+
+- name: "Installing Obsidian"
+  apt:
+    deb: "/tmp/obsidian.deb"
+  become: true
+  become_method: sudo
+
+- name: "Removing Codium Installation File" 
+  file:
+    path: "/tmp/obsidian.deb"
+    state: absent
+  become: true
+  become_method: sudo

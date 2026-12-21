@@ -1,0 +1,25 @@
+---
+# Forked from https://github.com/ippsec/parrot-build
+- name: "Install Packages"
+  apt:
+    name: "auditd"
+    state: present  
+  become: true
+  become_method: sudo
+
+- name: "Configure Audit Rules"
+  copy:
+    src: audit.rules
+    dest: /etc/audit/rules.d/audit.rules
+    owner: root
+    group: root
+    mode: 0640      
+  become: true
+  become_method: sudo
+
+- name: "Restart auditd"
+  service:
+    name: auditd
+    state: restarted
+  become: true
+  become_method: sudo

@@ -1,0 +1,29 @@
+---
+- name: "Getting Codium Release"
+  get_url:
+    url: "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/codium_1.143.17232_amd64.deb"
+    dest: "/tmp/codium.deb"
+    mode: "0755"
+  become: true
+  become_method: sudo
+
+- name: "Installing Codium"
+  apt:
+    deb: "/tmp/codium.deb"
+  become: true
+  become_method: sudo
+
+- name: "Removing Codium Installation File" 
+  file:
+    path: "/tmp/codium.deb"
+    state: absent
+  become: true
+  become_method: sudo
+
+- name: "Installing Codium Extension"
+  command:
+    cmd: "codium --install-extension {{ item }}"
+  loop:
+    - ms-python.python 
+    - llvm-vs-code-extensions.vscode-clangd
+  become: false

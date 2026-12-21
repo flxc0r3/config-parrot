@@ -1,0 +1,16 @@
+---
+- name: "Removing unwanted packages"
+  apt:
+    name:
+      - zed
+      - logseq
+    state: absent
+  become: true
+  become_method: sudo
+
+- name: "Cleaning up unused packages and purge configs"
+  apt:
+    autoremove: true
+    purge: true
+  become: true
+  become_method: sudo
